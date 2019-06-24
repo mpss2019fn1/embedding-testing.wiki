@@ -152,62 +152,62 @@ configuration:
 
 Schema:
 ```
-a [:string], b [:string], is_similar [:boolean]
+a [:knowledgebase_id], b [:knowledgebase_id], is_similar [:boolean]
 ```
 
 Example:
 ```
-cake, muffin, true
-car, tree, false
+wd:Q567, wd:Q71359, true # Angela Merkel, Annegret Kramp-Karrenbauer
+wd:Q567, wd:Q9671, false # Angela Merkel, Michael Schumacher
 ```
 
 ### Analogy
 
 Schema:
 ```
-a [:string], b [:string]
+a [:knowledgebase_id], b [:knowledgebase_id]
 ```
 
 Example:
 ```
-Berlin, Germany
-Paris, France
+wd:Q64, wd:Q183 # Berlin, Germany
+wd:Q90, wd:Q142 # Paris, France
 ```
 
 ### Neighborhood
 
 Schema:
 ```
-a [:string], group_id [:int], is_similar [:boolean]
+a [:knowledgebase_id], group_id [:int], is_similar [:boolean]
 ```
 
 Example:
 ```
-cake, 1, true
-muffing, 1, true
-car, 2, false
-tree, 2, false
+wd:64, 1, true    # Berlin
+wd:90, 1, true    # France
+wd:567, 2, false  # Angela Merkel
+wd:9671, 2, false # Micheal Schumacher
 ```
 
 ### Outlier Detection
 
 Schema:
 ```
-a [:string], group_id [:int], is_outlier [:boolean]
+a [:knowledgebase_id], group_id [:int], is_outlier [:boolean]
 ```
 
 Example:
 ```
-cake, 1, false
-muffin, 1, false
-car, 1, true
+wd:567, 1, false    # Angela Merkel
+wd:Q71359, 1, false # Annegret Kramp-Karrenbauer
+wd:9671, 1, true    # Michael Schumacher
 ```
 
 ## Linking
 
 Schema:
 ```
-embedding_label [:string], knowledgebase_id [:string]
+embedding_label [:string], knowledgebase_id [:knowledgebase_id]
 ```
 
 Example:

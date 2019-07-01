@@ -25,7 +25,7 @@ task_configuration:
     properties:
         type:
             type: string
-            enum: [similarity, analogy, neighborhood, outlier_detection]
+            enum: [cosine_similarity, euclidean_similarity, cosine_neighborhood, euclidean_neighborhood, cosine_outlier_detection, euclidean_outlier_detection]
         enabled:
             type: boolean            
 
@@ -55,17 +55,13 @@ task:
     required:
         - name
         - type
-        - metric
         - test_set
     properties:
         name:
             type: string
         type:
             type: string
-            enum: [similarity, analogy, neighborhood, outlier_detection]
-        metric:
-            type: string
-            enum: [cosine, euclidean]
+            enum: [cosine_similarity, euclidean_similarity, cosine_neighborhood, euclidean_neighborhood, cosine_outlier_detection, euclidean_outlier_detection]
         test_set:
             type: string
             description: Path to local test-set file.
@@ -77,16 +73,25 @@ task:
 configuration:
     task_configurations:
         - task_configuration: 
-            type: similarity
+            type: cosine_similarity
+            enabled: true
+        - task_configuration:
+            type: euclidean_similarity
             enabled: true
         - task_configuration:
             type: analogy
             enabled: true
         - task_configuration:
-            type: neighborhood
+            type: cosine_neighborhood
             enabled: false
         - task_configuration:
-            type: outlier_detection
+            type: euclidean_neighborbood
+            enabled: false
+        - task_configuration:
+            type: cosine_outlier_detection
+            enabled: true
+        - task_configuration:
+            type: euclidean_outlier_detection
             enabled: true
     categories:
         - category:
@@ -95,13 +100,11 @@ configuration:
             tasks:
                 - task:
                     name: is_conutry_similar_cosine
-                    type: similarity
-                    metric: cosine
+                    type: cosine_similarity
                     test_set: is_conutry_similar/data.csv
                 - task:
                     name: is_conutry_similar_euclidean
-                    type: similarity
-                    metric: euclidean
+                    type: euclidean_similarity
                     test_set: is_conutry_similar/data.csv
                 - task:
                     name: is_capital_of
@@ -115,8 +118,7 @@ configuration:
                     tasks:
                         - task:
                             name: is_capital_of
-                            type: neighborhood
-                            metric: euclidean
+                            type: cosine_neighborhood
                             test_set: is_capital_of/data.csv
                     categories:
                 - category:
@@ -125,8 +127,7 @@ configuration:
                     tasks:
                         - task:
                             name: is_capital_of
-                            type: outlier_detection
-                            metric: cosine
+                            type: cosine_outlier_detection
                             test_set: is_capital_of/data.csv
                     categories:
         - category:
@@ -140,10 +141,10 @@ configuration:
                     tasks:
                         - task:
                             name: is_similar_food
-                            type: similarity
-                            metric: euclidean
+                            type: cosine_similarity
                             test_set: food/data.csv
                     categories:
+
 ```
 
 ## Test Sets

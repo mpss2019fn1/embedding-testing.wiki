@@ -34,6 +34,7 @@ category:
     required:
         - name
         - enabled
+        - tags
         - tasks
         - categories
     properties:
@@ -41,6 +42,9 @@ category:
             type: string
         enabled:
             type: boolean
+        tags:
+            type: string
+            description: Path to file, which contains all embedding tags, which are used to calculate the base noise for tasks.
         tasks:
             type: array
             items:
@@ -97,6 +101,7 @@ configuration:
         - category:
             name: Geography
             enabled: true
+            tags: all_tags.txt
             tasks:
                 - task:
                     name: is_conutry_similar_cosine
@@ -115,6 +120,7 @@ configuration:
                 - category:
                     name: Europe
                     enabled: false
+                    tags: geography_tags.txt
                     tasks:
                         - task:
                             name: is_capital_of
@@ -124,6 +130,7 @@ configuration:
                 - category:
                     name: North_America
                     enabled: true
+                    tags: geography_tags.txt
                     tasks:
                         - task:
                             name: is_capital_of
@@ -133,18 +140,19 @@ configuration:
         - category:
             name: Food
             enabled: false
+            tags: all_tags.txt
             tasks:
             categories:
                 - category:
                     name: Meat
                     enabled: true
+                    tags: food_tags.txt
                     tasks:
                         - task:
                             name: is_similar_food
                             type: cosine_similarity
                             test_set: food/data.csv
                     categories:
-
 ```
 
 ## Test Sets
@@ -214,4 +222,19 @@ embedding_label [:string], knowledgebase_id [:knowledgebase_id]
 Example:
 ```
 *_entity_angela_merkel, wd:Q567
+```
+
+## Tags
+
+Schema:
+```
+embedding_label [:string]
+```
+
+Example:
+```
+Berlin
+Paris
+Hamburger
+Germany
 ```

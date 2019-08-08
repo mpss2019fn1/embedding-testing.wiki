@@ -34,7 +34,7 @@ category:
     required:
         - name
         - enabled
-        - tags
+        - entities
         - tasks
         - categories
     properties:
@@ -42,9 +42,9 @@ category:
             type: string
         enabled:
             type: boolean
-        tags:
+        entities:
             type: string
-            description: Path to file, which contains all embedding tags, which are used to calculate the base noise for tasks.
+            description: Path to file, which contains all linked entities, which are used to calculate the base noise for tasks.
         tasks:
             type: array
             items:
@@ -101,7 +101,7 @@ configuration:
         - category:
             name: Geography
             enabled: true
-            tags: all_tags.txt
+            entities: all_entities.txt
             tasks:
                 - task:
                     name: is_conutry_similar_cosine
@@ -120,7 +120,7 @@ configuration:
                 - category:
                     name: Europe
                     enabled: false
-                    tags: geography_tags.txt
+                    entities: geography_entities.txt
                     tasks:
                         - task:
                             name: is_capital_of
@@ -130,7 +130,7 @@ configuration:
                 - category:
                     name: North_America
                     enabled: true
-                    tags: geography_tags.txt
+                    entities: geography_entities.txt
                     tasks:
                         - task:
                             name: is_capital_of
@@ -140,13 +140,13 @@ configuration:
         - category:
             name: Food
             enabled: false
-            tags: all_tags.txt
+            entities: all_entities.txt
             tasks:
             categories:
                 - category:
                     name: Meat
                     enabled: true
-                    tags: food_tags.txt
+                    entities: food_entities.txt
                     tasks:
                         - task:
                             name: is_similar_food
@@ -224,17 +224,16 @@ Example:
 *_entity_angela_merkel, wd:Q567
 ```
 
-## Tags
+## Entities
 
 Schema:
 ```
-embedding_label [:string]
+knowledgebase_id [:string]
 ```
 
 Example:
 ```
-Berlin
-Paris
-Hamburger
-Germany
+wd:Q567
+wd:Q71359
+wd:9671
 ```

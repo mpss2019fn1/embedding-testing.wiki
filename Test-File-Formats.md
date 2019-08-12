@@ -161,13 +161,13 @@ configuration:
 
 Schema:
 ```
-a [:knowledgebase_id], b [:knowledgebase_id], is_similar [:boolean]
+a [:knowledgebase_id], b [:knowledgebase_id], group_id [:int], rank [:int - 0 is most similar]
 ```
 
 Example:
 ```
-wd:Q567, wd:Q71359, true # Angela Merkel, Annegret Kramp-Karrenbauer
-wd:Q567, wd:Q9671, false # Angela Merkel, Michael Schumacher
+wd:Q567, wd:Q71359, 1, 0 # Angela Merkel, Annegret Kramp-Karrenbauer
+wd:Q567, wd:Q9671, 1, 1 # Angela Merkel, Michael Schumacher
 ```
 
 ### Analogy
